@@ -18,6 +18,7 @@ function DisplayTime() {
     min.style.transform=`rotate(${minutesRotation}deg)`;
     sec.style.transform=`rotate(${secondsRotation}deg)`;
 }
+DisplayTime();
 setInterval(DisplayTime,1000);
 
 
@@ -30,11 +31,10 @@ let ampm=document.querySelector("#ampm") ;
 
 function time(){
     let date = new Date();
-    let h = date.getHours();
+    const hours = date.getHours();
+    let h = hours % 12 || 12;
     let m = date.getMinutes();
     let s = date.getSeconds();
-
-    if(h > 12) h = h - 12;
 
     if(h < 10 ) h = '0'+h;
     if(m < 10 ) m = '0'+m;
@@ -43,7 +43,9 @@ function time(){
     ss.innerText=s;
     mm.innerText=m;
     hh.innerText=h;
+    ampm.innerText = hours >= 12 ? "\u00a0 PM" : "\u00a0 AM";
 
 
 }
+time();
 setInterval(time,1000);
